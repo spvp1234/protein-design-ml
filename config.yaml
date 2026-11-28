@@ -1,0 +1,27 @@
+structure_engine: "esmfold"
+
+esmfold_config:
+  endpoint: "https://api.esmatlas.com/foldSequence/v1/pdb/"
+  timeout: 120
+
+# New PDB Control Augmentation
+pdb_augmentation:
+  pull_controls_from_pdb: true # Set to true to fetch healthy proteins from RCSB PDB
+  min_controls_needed: 200      # Target number of healthy controls to pull
+  max_pdb_search: 1000           # Max proteins to scan in PDB to find healthy ones
+
+ml_balancing:
+  use_balanced_sampling: true # 1:1 class ratio for model training
+  samples_per_class: 60 # Number of samples per class for training
+  use_early_exit: true # Stop triage when we have enough samples per class
+  early_exit_threshold: 200 # Stop when we have this many per class
+  max_triage_scan: 5000 # Max proteins to scan during triage -> prevents running for days
+  enm_threshold: 0.0005
+md_parameters:
+  openmm_platform: "CUDA"
+  simulation_steps: 50000
+  report_interval: 1000
+  temperature_kelvin: 300
+  friction_ps: 1.0
+
+max_parallel_workers: 2

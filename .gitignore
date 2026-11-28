@@ -1,0 +1,15 @@
+# Ignore local data and large trajectory/structure files
+inputs/
+outputs/
+*.dcd
+*.pdb
+outputs/*/*.dcd
+outputs/*/*.pdb
+outputs/*.pkl
+
+# Ignore Python caches & environments
+__pycache__/
+*.pyc
+.venv/
+env/
+.vscode/
